@@ -4,5 +4,5 @@
 tenant:
   image:
     repository: ghcr.io/uds-packages/minio-operator/container/chainguard/minio
-    # renovate: datasource=docker depName=ghcr.io/uds-packages/minio-operator/container/chainguard/minio versioning=semver
-    tag: 0.20261123.001037-r1
+    # Update this digest with the packaged image in zarf.yaml because the registry tag can change.
+    tag: 0.20261123.001037-r1@sha256:b9b1cce81a4a6cc9bf250e68d621cc0b9fb8ed15aefe18fcd1840525eab6a81a
