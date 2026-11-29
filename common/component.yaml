@@ -1,0 +1,98 @@
+# Copyright 2024 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+apiVersion: zarf.dev/v1beta1
+kind: ZarfComponentConfig
+metadata:
+  name: minio-operator
+component:
+  charts:
+  - name: uds-minio-config
+    local:
+      path: "../chart"
+    namespace: minio-operator
+    values:
+    - sourcePath: ".uds-minio-config"
+      targetPath: "."
+      excludePaths:
+      - ".uds-minio-config.mcImage"
+      - ".uds-minio-config.mcShell"
+    - sourcePath: ".tenantName"
+      targetPath: ".name"
+    - sourcePath: ".domain"
+      targetPath: ".domain"
+  - name: minio-operator
+    local:
+      path: "../vendor/operator"
+    namespace: minio-operator
+    valuesFiles:
+    - path: "../values/common-values.yaml"
+    values:
+    - sourcePath: ".minio-operator"
+      targetPath: "."
+      excludePaths:
+      - ".minio-operator.operator.image"
+      - ".minio-operator.operator.sidecarImage"
+      - ".minio-operator.operator.imagePullSecrets"
+      - ".minio-operator.operator.securityContext"
+      - ".minio-operator.operator.containerSecurityContext"
+  - name: minio-tenant
+    git:
+      url: https://github.com/minio/operator.git
+      path: helm/tenant/
+      ref:
+        tag: v7.1.1
+    namespace: minio
+    valuesFiles:
+    - path: "../values/tenant-values.yaml"
+    values:
+    - sourcePath: ".minio-tenant"
+      targetPath: "."
+      excludePaths:
+      - ".minio-tenant.tenant.image"
+      - ".minio-tenant.tenant.imagePullSecret"
+    - sourcePath: ".tenantName"
+      targetPath: ".tenant.name"
+    - sourcePath: ".tenantName"
+      targetPath: ".tenant.configuration.name"
+    - sourcePath: ".tenantName"
+      targetPath: ".tenant.configSecret.name"
+  actions:
+    onDeploy:
+      onSuccess:
+      - cmd: "./zarf tools kubectl -n minio-operator rollout restart deployment"
+        description: Restart Minio Operator Deployment so pod cycles on upgrades
+      - cmd: "./zarf tools kubectl -n minio rollout restart statefulset"
+        description: Restart Minio StatefulSet so pods cycle on upgrades
+      - cmd: "./zarf tools kubectl -n minio rollout status statefulset"
+        description: Wait for Rollout to complete before continuing
+      - maxTotalSeconds: 300
+        description: Validate Minio Operator Package
+        wait:
+          cluster:
+            kind: packages.uds.dev
+            name: minio-operator
+            namespace: minio-operator
+            condition: "'{.status.phase}'=Ready"
+      - maxTotalSeconds: 300
+        description: Validate Minio Tenant Package
+        wait:
+          cluster:
+            kind: Packages
+            name: minio
+            namespace: minio
+            condition: "'{.status.phase}'=Ready"
+      - description: Minio App/Tenant Status
+        cmd: "./zarf tools kubectl -n minio wait pod --for=condition=Ready --timeout=300s
+          -l v1.min.io/tenant={{ .Values.tenantName | squote }}"
+        enableTemplating: true
+        maxTotalSeconds: 315
+      - maxTotalSeconds: 660
+        cmd: |
+          if [ -n "$(./zarf tools kubectl get jobs -n minio -l app.kubernetes.io/component=minio-setup -o name)" ]; then
+            ./zarf tools kubectl wait --for=condition=complete jobs \
+              -n minio \
+              -l app.kubernetes.io/component=minio-setup \
+              --timeout=600s
+          fi
+        description: Wait for Minio application setup jobs

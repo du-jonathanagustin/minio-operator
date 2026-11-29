@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
 
 tenant:
-  name: ###ZARF_VAR_TENANT###
+  name: uds-minio
   configuration:
-    name: ###ZARF_VAR_TENANT###
+    name: uds-minio
   configSecret:
-    name: ###ZARF_VAR_TENANT###
+    name: uds-minio
     accessKey: null
     secretKey: null
     existingSecret: true
