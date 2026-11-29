@@ -1,0 +1,8 @@
+# Copyright 2024 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+tenant:
+  image:
+    repository: ghcr.io/uds-packages/minio-operator/container/chainguard/minio
+    # Update this digest with the packaged image in zarf.yaml because the registry tag can change.
+    tag: 0.20261123.001037-r1@sha256:db0a8831be706cbfd9dcf6c3ee6011db96c0b86023a20a34a6450cc6e8d7103a

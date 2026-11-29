@@ -5,4 +5,4 @@ tenant:
   image:
     repository: ghcr.io/uds-packages/minio-operator/container/chainguard/minio
     # Update this digest with the packaged image in zarf.yaml because the registry tag can change.
-    tag: 0.20261123.001037-r1@sha256:b9b1cce81a4a6cc9bf250e68d621cc0b9fb8ed15aefe18fcd1840525eab6a81a
+    tag: 0.20261123.001037-r1@sha256:7324cee5035ae492d9b4a3b562ab2357257c3712fb2fc3269ab5764647bff992

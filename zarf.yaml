@@ -34,6 +34,8 @@ components:
       path: common
     only:
       flavor: upstream
+      cluster:
+        architecture: arm64
     charts:
       - name: uds-minio-config
         valuesFiles:
@@ -43,12 +45,36 @@ components:
           - values/upstream-values.yaml
       - name: minio-tenant
         valuesFiles:
-          - values/upstream-tenant-values.yaml
+          - values/upstream-arm64-tenant-values.yaml
     images:
       - quay.io/minio/operator:v7.1.1
       - quay.io/minio/operator-sidecar:v7.1.0
       - ghcr.io/uds-packages/minio-operator/container/chainguard/minio-client:0.20250813.083541-r29
-      - ghcr.io/uds-packages/minio-operator/container/chainguard/minio:0.20261123.001037-r1@sha256:b9b1cce81a4a6cc9bf250e68d621cc0b9fb8ed15aefe18fcd1840525eab6a81a
+      - ghcr.io/uds-packages/minio-operator/container/chainguard/minio:0.20261123.001037-r1@sha256:7324cee5035ae492d9b4a3b562ab2357257c3712fb2fc3269ab5764647bff992
+
+  - name: minio-operator
+    required: true
+    import:
+      path: common
+    only:
+      flavor: upstream
+      cluster:
+        architecture: amd64
+    charts:
+      - name: uds-minio-config
+        valuesFiles:
+          - values/upstream-config-values.yaml
+      - name: minio-operator
+        valuesFiles:
+          - values/upstream-values.yaml
+      - name: minio-tenant
+        valuesFiles:
+          - values/upstream-amd64-tenant-values.yaml
+    images:
+      - quay.io/minio/operator:v7.1.1
+      - quay.io/minio/operator-sidecar:v7.1.0
+      - ghcr.io/uds-packages/minio-operator/container/chainguard/minio-client:0.20250813.083541-r29
+      - ghcr.io/uds-packages/minio-operator/container/chainguard/minio:0.20261123.001037-r1@sha256:db0a8831be706cbfd9dcf6c3ee6011db96c0b86023a20a34a6450cc6e8d7103a
 
   - name: minio-operator
     required: true
