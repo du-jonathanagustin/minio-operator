@@ -83,7 +83,7 @@ component:
             namespace: minio
             condition: "'{.status.phase}'=Ready"
       - description: Minio App/Tenant Status
-        cmd: "./zarf tools kubectl -n minio wait pod --for=condition=Ready --timeout=300s
+        cmd: "./zarf tools kubectl -n minio wait pod --for=create --for=condition=Ready --timeout=300s
           -l v1.min.io/tenant={{ .Values.tenantName | squote }}"
         enableTemplating: true
         maxTotalSeconds: 315
