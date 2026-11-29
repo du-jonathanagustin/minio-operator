@@ -4,6 +4,7 @@ Minio is configured through the upstream [Minio Operator and Tenant charts](http
 
 ## Table of Contents
 
+- [Tenant name and SSO domain](#tenant-name-and-sso-domain)
 - [Package Signature Verification](#package-signature-verification)
 - [Networking](#networking)
 - [Storage Pools](#storage-pools)
@@ -13,6 +14,14 @@ Minio is configured through the upstream [Minio Operator and Tenant charts](http
 - [SSO](#sso)
 - [Network Encryption](#network-encryption)
 - [Volume Encryption](#volume-encryption)
+
+## Tenant name and SSO domain
+
+Set the top-level Zarf value `tenantName` to change the tenant and its
+configuration Secret together. It defaults to `uds-minio`. Set `domain` to
+change the base domain used by the built-in SSO URLs. It defaults to
+`uds.dev`. These values replace the legacy `TENANT` and `DOMAIN` Zarf
+variables.
 
 ## Package Signature Verification
 

@@ -6,7 +6,7 @@ name: uds-minio
 identityOpenidClientSecret: "replaceme"
 identityOpenidConfigUrl:
 
-domain: ###ZARF_VAR_DOMAIN###
+domain: uds.dev
 
 rootPassword:
 rootUser: minio
